@@ -642,7 +642,7 @@ RS_MAIN = f"""
       <span class="eyebrow">Self-check</span>
       <h2>Are you inspection-ready?</h2>
       <p class="lede">Five quick questions about your front of house. Answer honestly, it's just for you.</p>
-      <div class="rs-photo" style="margin-top:28px"><img src="/video/commercial-cleaning-poster-v2.jpg" alt="Cleaner wiping down a restaurant booth partition after close" loading="lazy"></div>
+      <div class="rs-photo" style="margin-top:28px"><img src="/video/commercial-cleaning-poster-v3.jpg" alt="Cleaner wiping down a restaurant booth partition after close" loading="lazy"></div>
     </div>
     <div class="reveal d1">
       <div class="rs-quiz" id="rsQuiz" aria-live="polite">
