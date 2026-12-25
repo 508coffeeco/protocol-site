@@ -13,7 +13,7 @@ BACK = '<a href="/blog" class="back-link"><svg class="icn" style="width:14px;hei
 POSTS = []
 def post(**k): POSTS.append(k)
 
-post(slug="med-spa-cleaning-checklist", img="/images/photo-3.jpg", img_alt="Clean, bright professional interior",
+post(slug="med-spa-cleaning-checklist", img="https://images.unsplash.com/photo-1797322596063-102b35b3b36a?auto=format&fit=crop&w=1600&q=80", img_alt="Med spa treatment room with a treatment bed and sink",
  tag="Med Spas · Tampa Bay", card_tag="For Med Spa Owners", read="6 min read",
  title="Med Spa Cleaning Checklist: Nightly, Weekly and Monthly",
  meta_title="Med Spa Cleaning Checklist for Tampa Bay Spas | Protocol Facility Services",
@@ -110,7 +110,7 @@ post(slug="restaurant-front-of-house-inspection-ready", img="/images/commercial-
        ("Do restaurant cleaning companies clean kitchen hoods?", "Most front-of-house cleaning companies, including ours, don't. Hoods and grease traps are handled by certified specialty vendors.")],
  related=[("/restaurant-cleaning", "Restaurant Cleaning"), ("/commercial-cleaning-st-petersburg", "Commercial Cleaning in St. Pete")])
 
-post(slug="dental-office-cleaning-checklist", img="/images/commercial-restroom.jpg", img_alt="Clean commercial restroom",
+post(slug="dental-office-cleaning-checklist", img="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1600&q=80", img_alt="Dental operatory with patient chair",
  tag="Dental Offices · Tampa Bay", card_tag="For Practice Managers", read="5 min read",
  title="Dental Office Cleaning: What Your Cleaner Handles and What Your Team Owns",
  meta_title="Dental Office Cleaning Checklist | Protocol Facility Services Tampa Bay",
@@ -154,7 +154,7 @@ post(slug="dental-office-cleaning-checklist", img="/images/commercial-restroom.j
        ("How often should a dental office be cleaned?", "Most dental offices need environmental cleaning every day they see patients, usually after hours.")],
  related=[("/medical-dental-office-cleaning", "Medical & Dental Office Cleaning"), ("/blog/medical-office-cleaning", "Medical Office Cleaning in Tampa")])
 
-post(slug="switching-commercial-cleaning-companies", img="/images/photo-3.jpg", img_alt="Clean office break area",
+post(slug="switching-commercial-cleaning-companies", img="https://images.unsplash.com/photo-1781637590564-01c65dbf2039?auto=format&fit=crop&w=1600&q=80", img_alt="Cleaner vacuuming a commercial office",
  tag="Hiring a Cleaner · Tampa Bay", card_tag="For Business Owners", read="5 min read",
  title="How to Switch Commercial Cleaning Companies Without a Gap in Service",
  meta_title="How to Switch Commercial Cleaning Companies | Protocol Facility Services",
@@ -225,7 +225,7 @@ post(slug="humidity-mildew-commercial-restrooms", img="/images/commercial-restro
        ("How often should commercial restroom grout be scrubbed?", "In Tampa Bay, weekly grout and drain detailing on top of nightly cleaning keeps most restrooms ahead of mildew.")],
  related=[("/commercial-cleaning-tampa", "Commercial Cleaning in Tampa"), ("/blog/med-spa-cleaning-checklist", "Med Spa Cleaning Checklist")])
 
-post(slug="commercial-cleaning-pasco-county", img="/images/photo-3.jpg", img_alt="Modern office break area",
+post(slug="commercial-cleaning-pasco-county", img="https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=1600&q=80", img_alt="Open-plan commercial office",
  tag="Pasco County · Local Guide", card_tag="Local Guide", read="5 min read",
  title="Commercial Cleaning in Pasco County: Wesley Chapel, Lutz and Land O' Lakes",
  meta_title="Commercial Cleaning in Pasco County, FL | Wesley Chapel, Lutz, Land O' Lakes",
@@ -264,7 +264,7 @@ def build(p):
     strip = lambda t: re.sub(r"<[^>]+>", "", t)
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "url": url,
-         "datePublished": DATE, "dateModified": DATE, "image": SITE + p["img"],
+         "datePublished": DATE, "dateModified": DATE, "image": p["img"] if p["img"].startswith("http") else SITE + p["img"],
          "author": {"@type": "Organization", "name": "Protocol Facility Services"},
          "publisher": {"@id": f"{SITE}/#business"}, "mainEntityOfPage": url},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in p["faqs"]]}]}
@@ -274,6 +274,8 @@ def build(p):
         head = re.sub(r'(<meta ' + prop + r' content=")[^"]*', lambda m: m.group(1) + html.escape(p["desc"]), head, count=1)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(p["meta_title"]), head, count=1)
     head = re.sub(r'(<meta property="og:type" content=")[^"]*', lambda m: m.group(1) + "article", head, count=1)
+    og = p['img'] if p['img'].startswith('http') else SITE + p['img']
+    head = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + og, head, count=1)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', head, count=1)
     head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, head, count=1)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>',

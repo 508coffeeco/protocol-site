@@ -701,8 +701,11 @@ RS_JS = """
 </script>"""
 
 
+OG = {'med-spa-cleaning': 'https://images.unsplash.com/photo-1797322596063-102b35b3b36a?auto=format&fit=crop&w=1600&q=80', 'medical-dental-office-cleaning': 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80', 'restaurant-cleaning': SITE + '/images/commercial-restaurant.jpg'}
+
 def page(slug, head_kw, css, main, js):
     head = set_head(HEAD, slug=slug, **head_kw)
+    head = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + OG[slug], head, count=1)
     out = head + css + PRE + main + FOOT
     out = out.replace("</body>", SCOPE_JS + js + "\n</body>", 1)
     open(f"{slug}.html", "w", encoding="utf-8").write(out)

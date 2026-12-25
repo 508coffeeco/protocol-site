@@ -10,7 +10,7 @@ HEAD, PRE, FOOT = split_template()
 
 # name, slug, county, lede, areas [(name, blurb, businesses)], local note (title, body), faqs, nearby slugs, hero image
 CITIES = [
- dict(name="Tampa", slug="commercial-cleaning-tampa", county="Hillsborough County",
+ dict(name="Tampa", slug="commercial-cleaning-tampa", alt="Open-plan commercial office", county="Hillsborough County",
   title="Commercial cleaning in Tampa.",
   lede="After-hours cleaning for Tampa med spas, medical and dental offices, restaurants and professional offices. A written protocol for your space, trained crews, and a direct line to the owner.",
   areas=[
@@ -24,9 +24,9 @@ CITIES = [
   faqs=[("Which parts of Tampa do you serve?", "All of Tampa, including Westshore, Downtown, Channelside, Hyde Park, SoHo, Ybor City, Seminole Heights, South Tampa, Carrollwood, Westchase and New Tampa."),
         ("How much does commercial cleaning cost in Tampa?", "It depends on square footage, how often you need service and what's included. After a free walkthrough we send a flat per-visit price with no hidden fees. Our <a href=\"/blog/commercial-cleaning-cost-tampa\">cost guide</a> covers typical ranges.")],
   nearby=["commercial-cleaning-new-tampa", "commercial-cleaning-brandon", "commercial-cleaning-st-petersburg", "commercial-cleaning-lutz"],
-  img="/images/photo-3.jpg"),
+  img="https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=1600&q=80"),
 
- dict(name="St. Petersburg", short="St. Pete", slug="commercial-cleaning-st-petersburg", county="Pinellas County",
+ dict(name="St. Petersburg", short="St. Pete", slug="commercial-cleaning-st-petersburg", alt="Restaurant dining room ready for service", county="Pinellas County",
   title="Commercial cleaning in St. Pete.",
   lede="After-hours cleaning for St. Petersburg med spas, medical and dental offices, restaurants and offices, from Downtown to the Gateway. Same written protocol every visit, and the owner's number in your phone.",
   areas=[
@@ -42,7 +42,7 @@ CITIES = [
   nearby=["commercial-cleaning-clearwater", "commercial-cleaning-largo", "commercial-cleaning-tampa"],
   img="/images/commercial-restaurant.jpg"),
 
- dict(name="Clearwater", slug="commercial-cleaning-clearwater", county="Pinellas County",
+ dict(name="Clearwater", slug="commercial-cleaning-clearwater", alt="Clean commercial restroom", county="Pinellas County",
   title="Commercial cleaning in Clearwater.",
   lede="After-hours cleaning for Clearwater medical offices, med spas, restaurants and professional offices, from Downtown to Countryside. A written protocol, trained crews, and the owner reachable directly.",
   areas=[
@@ -58,7 +58,7 @@ CITIES = [
   nearby=["commercial-cleaning-largo", "commercial-cleaning-st-petersburg", "commercial-cleaning-tampa"],
   img="/images/commercial-restroom.jpg"),
 
- dict(name="Wesley Chapel", slug="commercial-cleaning-wesley-chapel", county="Pasco County",
+ dict(name="Wesley Chapel", slug="commercial-cleaning-wesley-chapel", alt="Bright modern dental office", county="Pasco County",
   title="Commercial cleaning in Wesley Chapel.",
   lede="Wesley Chapel is full of new medical buildings, plazas and restaurants. We keep them looking new with after-hours cleaning, a written protocol for your space, and a direct line to the owner.",
   areas=[
@@ -72,9 +72,9 @@ CITIES = [
   faqs=[("Do you serve Wesley Chapel and the rest of Pasco County?", "Yes. Wesley Chapel, Wiregrass Ranch, Seven Oaks, Meadow Pointe, Lutz, Land O' Lakes and New Tampa are all in our regular service area."),
         ("Can you clean a new office or medical suite before we open?", "Yes. We do one-time post-construction cleans for new suites, then set up recurring service. See our <a href=\"/blog/post-construction-cleaning\">post-construction guide</a>.")],
   nearby=["commercial-cleaning-new-tampa", "commercial-cleaning-lutz", "commercial-cleaning-land-o-lakes"],
-  img="/images/photo-3.jpg"),
+  img="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80"),
 
- dict(name="Lutz", slug="commercial-cleaning-lutz", county="Hillsborough & Pasco Counties",
+ dict(name="Lutz", slug="commercial-cleaning-lutz", alt="Clean medical treatment room", county="Hillsborough & Pasco Counties",
   title="Commercial cleaning in Lutz.",
   lede="After-hours cleaning for Lutz medical and dental offices, med spas, restaurants and plazas along Dale Mabry, US-41 and SR 54. A written protocol, trained crews, and the owner's number in your phone.",
   areas=[
@@ -87,9 +87,9 @@ CITIES = [
   faqs=[("Do you clean small offices in Lutz?", "Yes. Many Lutz accounts are a single suite. We build the checklist around your space and send a flat per-visit price after a free walkthrough."),
         ("Which areas near Lutz do you serve?", "Lutz, Carrollwood, Citrus Park, Land O' Lakes, Wesley Chapel and New Tampa.")],
   nearby=["commercial-cleaning-land-o-lakes", "commercial-cleaning-wesley-chapel", "commercial-cleaning-new-tampa", "commercial-cleaning-tampa"],
-  img="/images/photo-3.jpg"),
+  img="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1600&q=80"),
 
- dict(name="New Tampa", slug="commercial-cleaning-new-tampa", county="Hillsborough County",
+ dict(name="New Tampa", slug="commercial-cleaning-new-tampa", alt="Modern open office with workstations", county="Hillsborough County",
   title="Commercial cleaning in New Tampa.",
   lede="After-hours cleaning for New Tampa medical offices, med spas, restaurants and office parks along Bruce B. Downs. A written protocol for your space and a direct line to the owner.",
   areas=[
@@ -102,9 +102,9 @@ CITIES = [
   faqs=[("Can you work with our building's after-hours access rules?", "Yes. During onboarding we get your building's access, badge and alarm steps, and they go into the written protocol for every visit."),
         ("Which areas near New Tampa do you serve?", "New Tampa, Tampa Palms, Cross Creek, K-Bar Ranch, the USF area, Wesley Chapel and Lutz.")],
   nearby=["commercial-cleaning-wesley-chapel", "commercial-cleaning-lutz", "commercial-cleaning-tampa"],
-  img="/images/photo-3.jpg"),
+  img="https://images.unsplash.com/photo-1718220216044-006f43e3a9b1?auto=format&fit=crop&w=1600&q=80"),
 
- dict(name="Brandon", slug="commercial-cleaning-brandon", county="Hillsborough County",
+ dict(name="Brandon", slug="commercial-cleaning-brandon", alt="Medical office waiting room", county="Hillsborough County",
   title="Commercial cleaning in Brandon.",
   lede="After-hours cleaning for Brandon medical plazas, dental offices, med spas, restaurants and offices along SR 60 and Lumsden. A written protocol, trained crews, and the owner reachable directly.",
   areas=[
@@ -117,9 +117,9 @@ CITIES = [
   faqs=[("Which areas around Brandon do you serve?", "Brandon, Valrico, Bloomingdale, Seffner and Riverview."),
         ("Do you clean medical offices near the hospital?", "Yes. See what's on a medical checklist on our <a href=\"/medical-dental-office-cleaning\">medical and dental office page</a>.")],
   nearby=["commercial-cleaning-riverview", "commercial-cleaning-tampa"],
-  img="/images/photo-3.jpg"),
+  img="https://images.unsplash.com/photo-1779281887548-f676406dea2f?auto=format&fit=crop&w=1600&q=80"),
 
- dict(name="Riverview", slug="commercial-cleaning-riverview", county="Hillsborough County",
+ dict(name="Riverview", slug="commercial-cleaning-riverview", alt="Clean dental operatory", county="Hillsborough County",
   title="Commercial cleaning in Riverview.",
   lede="After-hours cleaning for Riverview medical offices, dental practices, restaurants and plazas along Big Bend Rd and US-301. A written protocol for your space and a direct line to the owner.",
   areas=[
@@ -132,9 +132,9 @@ CITIES = [
   faqs=[("Which areas near Riverview do you serve?", "Riverview, Gibsonton, Apollo Beach, Ruskin and Brandon."),
         ("How fast can you start?", "We usually schedule the walkthrough the same week, and the first clean follows within about 5 to 10 business days.")],
   nearby=["commercial-cleaning-brandon", "commercial-cleaning-tampa"],
-  img="/images/photo-3.jpg"),
+  img="https://images.unsplash.com/photo-1704455306925-1401c3012117?auto=format&fit=crop&w=1600&q=80"),
 
- dict(name="Land O' Lakes", slug="commercial-cleaning-land-o-lakes", county="Pasco County",
+ dict(name="Land O' Lakes", slug="commercial-cleaning-land-o-lakes", alt="Modern reception desk and lobby", county="Pasco County",
   title="Commercial cleaning in Land O' Lakes.",
   lede="After-hours cleaning for Land O' Lakes medical and dental offices, med spas, restaurants and plazas along SR 54, US-41 and Collier Pkwy. A written protocol and the owner's number in your phone.",
   areas=[
@@ -146,9 +146,9 @@ CITIES = [
   faqs=[("Do you serve Land O' Lakes and Odessa?", "Yes. Land O' Lakes, Odessa, Lutz and Wesley Chapel are all in our regular service area."),
         ("Do you clean med spas?", "Yes. See how a treatment room reset works on our <a href=\"/med-spa-cleaning\">med spa cleaning page</a>.")],
   nearby=["commercial-cleaning-lutz", "commercial-cleaning-wesley-chapel"],
-  img="/images/photo-3.jpg"),
+  img="https://images.unsplash.com/photo-1758448500688-3ababa93fd67?auto=format&fit=crop&w=1600&q=80"),
 
- dict(name="Largo", slug="commercial-cleaning-largo", county="Pinellas County",
+ dict(name="Largo", slug="commercial-cleaning-largo", alt="Commercial lobby with reception desk", county="Pinellas County",
   title="Commercial cleaning in Largo.",
   lede="After-hours cleaning for Largo medical offices, dental practices, restaurants and offices along Ulmerton, East Bay and Seminole Blvd. A written protocol, trained crews, and the owner reachable directly.",
   areas=[
@@ -161,7 +161,7 @@ CITIES = [
   faqs=[("Which areas near Largo do you serve?", "Largo, Seminole, Pinellas Park, Belleair and Clearwater."),
         ("Can you add an extra clean before an inspection or event?", "Yes. Ask during the walkthrough, or text the owner when you need one.")],
   nearby=["commercial-cleaning-clearwater", "commercial-cleaning-st-petersburg"],
-  img="/images/photo-3.jpg"),
+  img="https://images.unsplash.com/photo-1758448093806-88b2089068ab?auto=format&fit=crop&w=1600&q=80"),
 ]
 BY_SLUG = {c["slug"]: c for c in CITIES}
 
@@ -268,6 +268,8 @@ def build(c):
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(title), head, count=1)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', head, count=1)
     head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, head, count=1)
+    og = c['img'] if c['img'].startswith('http') else SITE + c['img']
+    head = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + og, head, count=1)
     head = re.sub(r'(<meta name="geo.placename" content=")[^"]*', lambda m: m.group(1) + html.escape(name), head, count=1)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>',
                   lambda m: '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + "</script>", head, count=1, flags=re.S)
@@ -297,7 +299,7 @@ def build(c):
       <div class="cty-facts">{facts}</div>
     </div>
     <div class="cty-photo reveal d1">
-      <img src="{c['img']}" alt="Professionally cleaned commercial space" loading="eager">
+      <img src="{c['img']}" alt="{html.escape(c.get('alt','Professionally cleaned commercial space'))}" loading="eager">
       <span class="tag">Serving {html.escape(short)} · {html.escape(c['county'])}</span>
     </div>
   </div>
