@@ -282,8 +282,9 @@ async function save(){
     }
     box.textContent='Your answers were sent to Protocol. You can close this page.';S=null;keep();
   }catch(e){
-    box.className='bad';box.textContent=`Your answers did not send. Try again, or copy your results and email them to ${SEND_TO}.`;
-    $('retry').hidden=$('copy').hidden=false;
+    const slow=e&&e.name==='TimeoutError';box.className=slow?'':'bad';
+    box.textContent=slow?`You are done. We have not had a confirmation back yet, but your answers have most likely reached us, so there is no need to retake the quiz. To be safe, copy your results and email them to ${SEND_TO}.`:`Your answers did not send. Try again, or copy your results and email them to ${SEND_TO}.`;
+    $('retry').hidden=slow;$('copy').hidden=false;
   }
 }
 function finish(){
