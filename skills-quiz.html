@@ -256,7 +256,7 @@ async function save(){
       await db.doc('results/'+record.id).set(record);
       $('again').hidden=false;
     }else{
-      const r=record,res=await fetch('https://formsubmit.co/ajax/'+SEND_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      const r=record,res=await fetch('https://formsubmit.co/ajax/'+SEND_TO,{method:'POST',signal:AbortSignal.timeout(25000),headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({_subject:`Skills quiz: ${r.name}, ${r.pct}%, ${r.pass?'PASSED':'did not pass'}`,_template:'table',_captcha:'false',
           Name:r.name,Phone:r.phone,email:r.email,Score:`${r.pct}% (${r.score} of ${r.total})`,Result:r.pass?'PASSED':'Did not pass',
           'Safety questions missed':r.missed.filter(m=>m.safety).map(m=>m.q).join(' | ')||'None',
