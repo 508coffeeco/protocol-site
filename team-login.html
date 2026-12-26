@@ -53,12 +53,12 @@ button:hover{background:var(--dark)}
       <h2>Team login</h2>
       <p class="sub">For Protocol employees only.</p>
       <div id="note"></div>
-      <label for="name">Your full name</label>
-      <input id="name" name="name" autocomplete="name" required maxlength="80">
-      <label for="password">Team password</label>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required maxlength="120">
+      <label for="password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required>
       <button type="submit">Sign in</button>
-      <p class="help">Don't have the team password? Ask Brenna, or call <a href="tel:5082058810">(508) 205-8810</a>.</p>
+      <p class="help">New to the team? Brenna will text you a temporary password. Forgot yours? Ask Brenna to reset it, or call <a href="tel:5082058810">(508) 205-8810</a>.</p>
     </form>
   </main>
 </div>
@@ -66,7 +66,9 @@ button:hover{background:var(--dark)}
 (function(){
   var q=new URLSearchParams(location.search),n=document.getElementById('note');
   function show(t,c){n.innerHTML='<p class="msg '+c+'" role="alert"></p>';n.firstChild.textContent=t;}
-  if(q.get('error'))show('That password didn\'t match. Check with Brenna if it was recently changed.','err');
+  if(q.get('error')==='2')show('Something went wrong on our end. Try again in a minute.','err');
+  else if(q.get('error'))show('That email and password don\'t match. Check for typos, or ask Brenna to reset your password.','err');
+  else if(q.get('locked'))show('Too many tries. Wait 15 minutes, or ask Brenna to reset your password.','err');
   else if(q.get('setup'))show('The team portal isn\'t switched on yet. Check back soon.','err');
   else if(q.get('out'))show('You\'re signed out.','ok');
 })();

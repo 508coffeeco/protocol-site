@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /team
 Disallow: /team-login
+Disallow: /team-admin
 
 Sitemap: https://www.protocolcommercialcleaning.com/sitemap.xml

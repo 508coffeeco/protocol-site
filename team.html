@@ -103,6 +103,12 @@ th{font:700 12.5px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transfor
 #ackMsg{margin-top:16px;border-radius:10px;padding:12px 14px}
 #ackMsg.ok{background:var(--mist);color:var(--dark)}
 #ackMsg.bad{background:#fbebeb;color:#8a2323}
+.pwbox{background:#fff;border-bottom:1px solid var(--line)}
+.pw-in{max-width:1240px;margin:auto;padding:20px clamp(16px,3vw,32px);display:grid;gap:12px}
+.pwform{display:flex;flex-wrap:wrap;gap:10px}
+.pwform input{flex:1 1 220px;min-height:48px;padding:10px 14px;border:1.5px solid #8b9a9c;border-radius:10px;font:inherit}
+#pwMsg{margin:0;font-size:15px}
+.who .linkish{background:none;border:0;color:var(--teal);text-decoration:underline;padding:0;font-size:14px}
 footer{text-align:center;color:var(--grey);font-size:14px;padding:0 16px 40px}
 
 @media (max-width:900px){
@@ -122,7 +128,7 @@ footer{text-align:center;color:var(--grey);font-size:14px;padding:0 16px 40px}
 
 <div class="top"><div class="top-in">
   <a href="/team" aria-label="Team portal home"><img src="/images/protocol-logo-horizontal-teal.svg" alt="Protocol Facility Services" width="139" height="46"></a>
-  <div class="who"><span class="hi" id="hi"></span>
+  <div class="who"><span class="hi" id="hi"></span><button class="linkish" type="button" id="pwOpen">Change password</button>
     <form method="post" action="/api/team-logout"><button type="submit">Sign out</button></form></div>
 </div></div>
 
@@ -131,6 +137,17 @@ footer{text-align:center;color:var(--grey);font-size:14px;padding:0 16px 40px}
   <h1 id="welcome">Welcome to Protocol.</h1>
   <p>Work through each section below before your first solo shift. Mark each one as read, then sign the acknowledgment at the end. It goes straight to Brenna.</p>
   <div class="progress"><div class="bar"><i id="barFill"></i></div><small id="barText">0 of 7 sections read</small></div>
+</div></div>
+
+<div class="pwbox" id="pwbox" hidden><div class="pw-in">
+  <div><div class="kick" id="pwKick">Set your own password</div><p id="pwLead" style="margin:6px 0 0">You signed in with a temporary password. Choose your own now, at least 8 characters.</p></div>
+  <form id="pwForm" class="pwform">
+    <input type="password" id="pwCur" placeholder="Current password" autocomplete="current-password" required>
+    <input type="password" id="pwNew" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
+    <button class="btn" type="submit">Save password</button>
+    <button class="btn ghost" type="button" id="pwClose">Later</button>
+  </form>
+  <p id="pwMsg" hidden></p>
 </div></div>
 
 <div class="layout">
@@ -407,7 +424,7 @@ footer{text-align:center;color:var(--grey);font-size:14px;padding:0 16px 40px}
     </section>
   </main>
 </div>
-<footer>Protocol Facility Services LLC &middot; Tampa Bay, FL &middot; For employees only. Please don't share this page or the team password.</footer>
+<footer>Protocol Facility Services LLC &middot; Tampa Bay, FL &middot; For employees only. Please don't share this page or your password.</footer>
 
 <script>
 (function(){
@@ -477,10 +494,27 @@ footer{text-align:center;color:var(--grey);font-size:14px;padding:0 16px 40px}
         'Signed at':new Date().toString(),'Sections marked read':sections,'Statements acknowledged':statements,
         'Handbook version':'Team portal v1, December 2026'})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;})})
-    .then(function(){read.signed=today;save();render();msg.hidden=false;msg.className='ok';
+    .then(function(){fetch('/api/team-ack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({signature:sg})}).catch(function(){});
+      read.signed=today;save();render();msg.hidden=false;msg.className='ok';
       msg.textContent='Signed and sent to Brenna on '+today+'. Welcome to the team!';btn.textContent='Submitted';})
     .catch(function(){btn.disabled=false;btn.textContent='Submit acknowledgment';
       bad('That didn\'t send. Check your connection and try again, or text Brenna at (508) 205-8810.');});
+  });
+
+  var pw=$('pwbox');
+  function openPw(forced){pw.hidden=false;$('pwKick').textContent=forced?'Set your own password':'Change your password';
+    $('pwLead').textContent=forced?'You signed in with a temporary password. Choose your own now, at least 8 characters.':'Enter your current password and a new one, at least 8 characters.';
+    pw.scrollIntoView();$('pwCur').focus();}
+  if(new URLSearchParams(location.search).get('newpw'))openPw(true);
+  $('pwOpen').addEventListener('click',function(){openPw(false)});
+  $('pwClose').addEventListener('click',function(){pw.hidden=true;history.replaceState(null,'','/team');});
+  $('pwForm').addEventListener('submit',function(ev){
+    ev.preventDefault();var m=$('pwMsg');m.hidden=false;m.style.color='';m.textContent='Saving\u2026';
+    fetch('/api/team-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current:$('pwCur').value,next:$('pwNew').value})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(j.ok){m.style.color='var(--dark)';m.textContent='Password saved. Use it next time you sign in.';$('pwForm').reset();history.replaceState(null,'','/team');setTimeout(function(){pw.hidden=true},2500);}
+      else{m.style.color='#8a2323';m.textContent=j.error||'That didn\'t save. Try again.';}
+    }).catch(function(){m.style.color='#8a2323';m.textContent='That didn\'t save. Check your connection and try again.';});
   });
 })();
 </script>

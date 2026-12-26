@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team admin | Protocol Facility Services</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Playfair+Display:wght@700&family=Raleway:wght@700&display=swap">
+<style>
+:root{--teal:#2e6d76;--dark:#1f5760;--sky:#b2dddf;--mist:#e8f4f5;--soft:#f7f7f5;--ink:#2b2b2b;--grey:#6f6a60;--line:#d9d9d5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--soft);color:var(--ink);font:16.5px/1.55 "DM Sans",-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+.kick{font:700 12.5px/1.3 Raleway,Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:auto;padding:12px clamp(16px,3vw,28px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top img{height:44px;display:block}
+.wrap{max-width:1100px;margin:auto;padding:28px clamp(16px,3vw,28px) 60px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);margin-bottom:22px}
+.btn{font:700 13.5px/1 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+.btn:hover{background:var(--dark);border-color:var(--dark)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.ghost:hover{background:var(--mist)}
+.btn.small{min-height:36px;padding:0 14px;font-size:12px}
+.btn.warn{border-color:#c0392b;color:#c0392b;background:transparent}
+.btn.warn:hover{background:#fbebeb}
+input{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #8b9a9c;border-radius:10px;font:inherit}
+label{display:block;font-weight:700;margin:0 0 6px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end;margin-top:16px}
+.msg{border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
+.msg.bad{background:#fbebeb;color:#8a2323}
+.msg.ok{background:var(--mist);color:var(--dark)}
+.cred{background:var(--mist);border:2px dashed var(--teal);border-radius:14px;padding:18px;margin-top:16px}
+.cred pre{white-space:pre-wrap;font:15px/1.5 "DM Sans",sans-serif;background:#fff;border-radius:10px;padding:14px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font:700 12px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--dark);background:var(--mist)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px}
+.tag.on{background:#e5f4e4;color:#24672e}.tag.off{background:#f0efec;color:var(--grey)}.tag.wait{background:#f9eeda;color:#7a5410}
+.muted{color:var(--grey);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.tbl{overflow-x:auto}
+#login{max-width:420px;margin:60px auto}
+@media (max-width:700px){thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}td{display:block;border:0;padding:4px 0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <a href="/team-admin"><img src="/images/protocol-logo-horizontal-teal.svg" alt="Protocol Facility Services" width="133" height="44"></a>
+  <button class="btn ghost small" id="out" hidden>Sign out</button>
+</div></div>
+
+<div class="wrap">
+  <div class="panel" id="login" hidden>
+    <div class="kick">Owner only</div>
+    <h1 style="font-size:30px;margin:6px 0 16px">Team admin</h1>
+    <form id="loginForm">
+      <label for="apw">Admin password</label>
+      <input id="apw" type="password" autocomplete="current-password" required>
+      <button class="btn" style="width:100%;margin-top:16px" type="submit">Sign in</button>
+      <div id="loginMsg" class="msg bad" hidden></div>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <div class="panel">
+      <div class="kick">Add an employee</div>
+      <h2 style="font-size:28px;margin-top:6px">Give someone portal access</h2>
+      <p class="muted" style="margin:8px 0 0">They get a temporary password and choose their own the first time they sign in.</p>
+      <form id="addForm" class="grid">
+        <div><label for="nName">Full name</label><input id="nName" required maxlength="80" autocomplete="off"></div>
+        <div><label for="nEmail">Email (their login)</label><input id="nEmail" type="email" required maxlength="120" autocomplete="off"></div>
+        <div><label for="nPhone">Mobile phone</label><input id="nPhone" type="tel" maxlength="20" autocomplete="off"></div>
+        <div><button class="btn" type="submit" style="width:100%">Add employee</button></div>
+      </form>
+      <div id="addMsg" class="msg" hidden></div>
+      <div class="cred" id="cred" hidden>
+        <div class="kick">Send this to them (it's only shown once)</div>
+        <pre id="credText"></pre>
+        <div class="acts"><button class="btn small" id="copyCred" type="button">Copy message</button><a class="btn ghost small" id="smsCred" style="display:inline-flex;align-items:center;text-decoration:none">Open in Messages</a></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+        <div><div class="kick">Your team</div><h2 style="font-size:28px;margin-top:6px">Who has access</h2></div>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:0"><input type="checkbox" id="showOld" style="width:18px;min-height:0"> Show removed</label>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Employee</th><th>Status</th><th>Last sign-in</th><th>Handbook signed</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p class="muted" id="empty" hidden style="margin-top:14px">No employees yet. Add your first one above.</p>
+      <div id="listMsg" class="msg bad" hidden></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},people=[];
+  function api(body){return fetch('/api/team-admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:'No response from the server.'}})});}
+  function fmt(d){return d?new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';}
+  function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;}
+
+  function showLogin(err){$('app').hidden=true;$('out').hidden=true;$('login').hidden=false;
+    if(err){$('loginMsg').hidden=false;$('loginMsg').textContent=err;}}
+  function load(){
+    api({action:'list'}).then(function(j){
+      if(!j.ok){ if(j.error==='signin')return showLogin(); return showLogin(j.error); }
+      $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;people=j.employees;draw();
+    });
+  }
+  function draw(){
+    var all=$('showOld').checked,list=people.filter(function(p){return all||p.active}),h='';
+    list.forEach(function(p){
+      var st=!p.active?'<span class="tag off">Removed '+fmt(p.removed)+'</span>':p.mustChange?'<span class="tag wait">Waiting for first sign-in</span>':'<span class="tag on">Active</span>';
+      h+='<tr><td><strong>'+esc(p.name)+'</strong><br><span class="muted">'+esc(p.email)+(p.phone?' &middot; '+esc(p.phone):'')+'</span></td>'+
+        '<td>'+st+'</td><td>'+(fmt(p.lastLogin)||'<span class="muted">Never</span>')+'</td>'+
+        '<td>'+(p.ackAt?'\u2713 '+fmt(p.ackAt):'<span class="muted">Not yet</span>')+'</td>'+
+        '<td><div class="acts"><button class="btn ghost small" data-act="reset" data-id="'+p.id+'">'+(p.active?'Reset password':'Restore access')+'</button>'+
+        (p.active?'<button class="btn warn small" data-act="remove" data-id="'+p.id+'">Remove access</button>':'')+'</div></td></tr>';
+    });
+    $('rows').innerHTML=h;$('empty').hidden=list.length>0;
+  }
+  function showCred(name,email,temp,phone){
+    var first=name.split(/\s+/)[0];
+    var text='Hi '+first+'! Here is your login for the Protocol team portal:\n\nwww.protocolcommercialcleaning.com/team-login\nEmail: '+email+'\nTemporary password: '+temp+'\n\nYou\'ll pick your own password when you sign in. Go through every section and sign the acknowledgment at the end before your first solo shift. - Brenna';
+    $('credText').textContent=text;$('cred').hidden=false;
+    $('smsCred').href='sms:'+(phone||'').replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(text);
+    $('cred').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  $('loginForm').addEventListener('submit',function(e){e.preventDefault();$('loginMsg').hidden=true;
+    api({action:'login',password:$('apw').value}).then(function(j){if(j.ok){$('apw').value='';load();}else showLogin(j.error);});});
+  $('out').addEventListener('click',function(){api({action:'logout'}).then(function(){location.reload()})});
+  $('showOld').addEventListener('change',draw);
+  $('addForm').addEventListener('submit',function(e){e.preventDefault();var m=$('addMsg');m.hidden=true;
+    var phone=$('nPhone').value.trim();
+    api({action:'add',name:$('nName').value,email:$('nEmail').value,phone:phone}).then(function(j){
+      if(!j.ok){m.hidden=false;m.className='msg bad';m.textContent=j.error||'That didn\'t work.';return;}
+      $('addForm').reset();showCred(j.name,j.email,j.tempPassword,phone);load();});});
+  $('rows').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]');if(!b)return;
+    var p=people.filter(function(x){return x.id===b.dataset.id})[0];if(!p)return;
+    if(b.dataset.act==='remove'){
+      if(!confirm('Remove '+p.name+'\'s access? They\'ll be signed out right away. You can restore it later.'))return;
+      api({action:'remove',id:p.id}).then(function(j){if(!j.ok)alert(j.error||'That didn\'t work.');load();});
+    }else{
+      if(!confirm((p.active?'Reset ':'Restore access and reset ')+p.name+'\'s password? You\'ll get a new temporary password to send them.'))return;
+      api({action:'reset',id:p.id}).then(function(j){if(!j.ok)return alert(j.error||'That didn\'t work.');showCred(j.name,j.email,j.tempPassword,p.phone);load();});
+    }
+  });
+  $('copyCred').addEventListener('click',function(){
+    navigator.clipboard.writeText($('credText').textContent).then(function(){$('copyCred').textContent='Copied';setTimeout(function(){$('copyCred').textContent='Copy message'},1500)});});
+  load();
+})();
+</script>
+</body>
+</html>
