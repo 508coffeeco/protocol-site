@@ -154,7 +154,7 @@ post(slug="dental-office-cleaning-checklist", img="https://images.unsplash.com/p
        ("How often should a dental office be cleaned?", "Most dental offices need environmental cleaning every day they see patients, usually after hours.")],
  related=[("/medical-dental-office-cleaning", "Medical & Dental Office Cleaning"), ("/blog/medical-office-cleaning", "Medical Office Cleaning in Tampa")])
 
-post(slug="switching-commercial-cleaning-companies", img="https://images.unsplash.com/photo-1781637590564-01c65dbf2039?auto=format&fit=crop&w=1600&q=80", img_alt="Cleaner vacuuming a commercial office",
+post(slug="switching-commercial-cleaning-companies", img="https://images.unsplash.com/photo-1594235046256-90e5572fd5f9?auto=format&fit=crop&w=1600&q=80", img_alt="Clean commercial office lobby",
  tag="Hiring a Cleaner · Tampa Bay", card_tag="For Business Owners", read="5 min read",
  title="How to Switch Commercial Cleaning Companies Without a Gap in Service",
  meta_title="How to Switch Commercial Cleaning Companies | Protocol Facility Services",
