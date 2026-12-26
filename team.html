@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team portal | Protocol Facility Services</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&family=Raleway:wght@700&display=swap">
+<style>
+:root{--teal:#2e6d76;--dark:#1f5760;--sky:#b2dddf;--mist:#e8f4f5;--soft:#f7f7f5;--ink:#2b2b2b;--grey:#6f6a60;--line:#d9d9d5;--red:#c0392b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.6 "DM Sans",-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+h3{font-size:21px;margin:28px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:4px 0}
+a{color:var(--teal)}
+.kick{font:700 12.5px/1.3 Raleway,Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}
+button{font:inherit;cursor:pointer}
+.btn{font:700 14px/1 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:var(--dark);border-color:var(--dark)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.ghost:hover{background:var(--mist)}
+.btn:disabled{background:var(--line);border-color:var(--line);color:var(--grey);cursor:default}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:auto;padding:12px clamp(16px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top img{height:46px;width:auto;display:block}
+.who{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--grey)}
+.who form{margin:0}
+.who button{background:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink);font-size:14px}
+.who button:hover{border-color:var(--teal);color:var(--teal)}
+
+/* hero */
+.hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:24px;right:28px;width:126px;height:90px;background:radial-gradient(circle,#b2dddf 2px,transparent 2.4px) 0 0/18px 18px;opacity:.5}
+.hero-in{max-width:1240px;margin:auto;padding:clamp(32px,5vw,60px) clamp(16px,3vw,32px);position:relative}
+.hero .kick{color:var(--sky)}
+.hero h1{font-size:clamp(32px,4.4vw,52px);margin:10px 0 12px;max-width:14em}
+.hero p{max-width:40em;font-size:18px;opacity:.95}
+.progress{margin-top:26px;max-width:520px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sky);border-radius:99px;transition:width .4s}
+.progress small{display:block;margin-top:8px;font-size:15px;opacity:.92}
+
+/* layout */
+.layout{max-width:1240px;margin:auto;padding:28px clamp(16px,3vw,32px) 80px;display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:94px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+nav.toc a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15.5px}
+nav.toc a:hover{background:var(--mist)}
+nav.toc a.on{background:var(--mist);color:var(--dark);font-weight:700}
+.num{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--sky);display:grid;place-items:center;font:700 12px/1 Raleway,Arial,sans-serif;color:var(--teal)}
+a.done .num{background:var(--teal);border-color:var(--teal);color:#fff;font-size:0}
+a.done .num::after{content:"";width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.mobile-toc{display:none}
+
+/* sections */
+section.mod{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3.4vw,40px);margin-bottom:24px}
+section.mod>header{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+section.mod>header .num{width:44px;height:44px;font-size:16px;border-width:2.5px}
+section.mod h2{font-size:clamp(26px,3vw,34px);margin-top:4px}
+.lead{font-size:18.5px;color:#3d3d3d}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--mist);border-radius:14px;padding:16px 18px}
+.card b{display:block;font:700 13px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--dark);margin-bottom:6px}
+.card p{margin:0;font-size:15.5px}
+.callout{border-left:5px solid var(--teal);background:var(--mist);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}
+.callout.stop{border-color:var(--red);background:#fbebeb}
+.callout.stop strong{color:#8a2323}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 46px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 13px/1 Raleway,Arial,sans-serif}
+.check{list-style:none;padding:0}
+.check li{position:relative;padding-left:34px}
+.check li::before{content:"";position:absolute;left:2px;top:4px;width:18px;height:18px;border:2px solid var(--teal);border-radius:5px}
+.colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.cloth{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cloth i{flex:none;width:38px;height:38px;border-radius:8px}
+.cloth span{font-size:15px}
+.cloth b{display:block;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12.5px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--dark);background:var(--mist)}
+.tbl{overflow-x:auto}
+.read-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.read-row p{margin:0;color:var(--grey);font-size:15px}
+.mark.is-done{background:var(--mist);border-color:var(--mist);color:var(--dark)}
+
+/* sign-off */
+.ack label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ack input[type=checkbox]{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--teal)}
+.field{margin-top:18px}
+.field label{display:block;font-weight:700;margin-bottom:6px;border:0;padding:0}
+.field input{width:100%;max-width:440px;min-height:50px;padding:10px 14px;border:1.5px solid #8b9a9c;border-radius:10px;font:inherit}
+.sig{font-family:"Playfair Display",Georgia,serif!important;font-size:22px!important}
+#ackMsg{margin-top:16px;border-radius:10px;padding:12px 14px}
+#ackMsg.ok{background:var(--mist);color:var(--dark)}
+#ackMsg.bad{background:#fbebeb;color:#8a2323}
+footer{text-align:center;color:var(--grey);font-size:14px;padding:0 16px 40px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{display:none}
+  .mobile-toc{display:block;position:sticky;top:71px;z-index:15;background:var(--soft);padding:10px 0}
+  .mobile-toc select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:#fff}
+  .who .hi{display:none}
+  .top img{height:38px}
+  .hero::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,nav.toc,.mobile-toc,.read-row,.hero::after{display:none}.layout{display:block}section.mod{break-inside:avoid-page;border:0}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <a href="/team" aria-label="Team portal home"><img src="/images/protocol-logo-horizontal-teal.svg" alt="Protocol Facility Services" width="139" height="46"></a>
+  <div class="who"><span class="hi" id="hi"></span>
+    <form method="post" action="/api/team-logout"><button type="submit">Sign out</button></form></div>
+</div></div>
+
+<div class="hero"><div class="hero-in">
+  <div class="kick">Team portal</div>
+  <h1 id="welcome">Welcome to Protocol.</h1>
+  <p>Work through each section below before your first solo shift. Mark each one as read, then sign the acknowledgment at the end. It goes straight to Brenna.</p>
+  <div class="progress"><div class="bar"><i id="barFill"></i></div><small id="barText">0 of 7 sections read</small></div>
+</div></div>
+
+<div class="layout">
+  <nav class="toc" aria-label="Sections" id="toc"></nav>
+  <main>
+    <div class="mobile-toc"><label class="kick" for="jump" style="display:block;margin-bottom:6px">Jump to section</label><select id="jump"></select></div>
+
+    <!-- 1 -->
+    <section class="mod" id="first-week" data-title="Your first week">
+      <header><span class="num">1</span><div><div class="kick">Start here</div><h2>Your first week</h2></div></header>
+      <p class="lead">Here's everything that has to happen before you clean on your own. Brenna will walk you through each step. Nothing on this page asks for your Social Security number, bank details or ID. Those only go into Gusto.</p>
+
+      <h3>Before your first shift</h3>
+      <ol class="steps">
+        <li><strong>Accept your Gusto invite.</strong> Look for an email from Gusto. Fill out your W-4 (tax withholding), add direct deposit and complete Section 1 of your I-9. Gusto is where your pay, pay stubs and tax forms live.</li>
+        <li><strong>Complete the background check.</strong> You'll get a separate email with the disclosure and consent form. Our clients trust us with their keys, so everyone on the team is screened.</li>
+        <li><strong>Read this portal and sign the acknowledgment</strong> in section 7.</li>
+      </ol>
+
+      <h3>Your first day</h3>
+      <ol class="steps">
+        <li><strong>Bring original ID for your I-9.</strong> For example, a passport, or a driver's license plus a Social Security card or birth certificate. The I-9 has to be finished by your third day of work.</li>
+        <li><strong>Pick up your uniform and ID badge.</strong> You wear both on every shift.</li>
+        <li><strong>Get set up on the crew app.</strong> That's where you clock in and out, see your schedule and site notes, and send completion photos.</li>
+        <li><strong>Shadow a shift.</strong> You'll work alongside Brenna or a crew lead and learn the site's checklist, zone order and lock-up steps.</li>
+      </ol>
+
+      <h3>Before you clean solo</h3>
+      <ul class="check">
+        <li>Shadowed at least one full shift at each site you'll be assigned</li>
+        <li>Walked through each site's profile: entry, alarm steps, zone order, restrictions</li>
+        <li>Shown how to use and dilute every chemical on site, and where the safety data sheets are</li>
+        <li>Passed a supervisor walkthrough of your work</li>
+        <li>Cleared on the Key Custody Log for any keys or fobs you'll hold</li>
+      </ul>
+
+      <div class="card-grid">
+        <div class="card"><b>Your manager</b><p>Brenna Kerrigan, owner<br><a href="tel:5082058810">(508) 205-8810</a></p></div>
+        <div class="card"><b>Emergencies</b><p>Anyone hurt, fire, break-in or threat: <strong>call 911 first</strong>, then Brenna.</p></div>
+        <div class="card"><b>Pay and tax forms</b><p>Pay stubs, W-2s and direct deposit all live in your Gusto account.</p></div>
+      </div>
+      <div class="read-row"><p>Got all of this?</p><button class="btn ghost mark" type="button">Mark as read</button></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="mod" id="who-we-are" data-title="Who we are">
+      <header><span class="num">2</span><div><div class="kick">Our standard</div><h2>Who we are and what we promise</h2></div></header>
+      <p class="lead">Protocol Facility Services cleans commercial spaces across Tampa Bay, mainly med spas, medical and dental offices, and restaurants. For these clients, a clean space affects inspections, patient trust and revenue. Our tagline is <em>Clean, by protocol.</em> Every site has a written process, and we follow it every time.</p>
+      <div class="card-grid">
+        <div class="card"><b>Consistent</b><p>The same checklist, the same order, the same result, whoever is on shift.</p></div>
+        <div class="card"><b>Trusted</b><p>We're alone in clients' buildings after hours. We protect their keys, their privacy and their property.</p></div>
+        <div class="card"><b>Accountable</b><p>We report problems right away, even our own mistakes. Owning it first keeps the account.</p></div>
+      </div>
+      <h3>What we promise every client</h3>
+      <ul>
+        <li>Each account has its own workflow and written protocol, the site profile and nightly checklist.</li>
+        <li>Brenna checks the work herself.</li>
+        <li>Clients get a monthly report of what was cleaned, so they know exactly what they're paying for.</li>
+        <li>Clients can always reach the owner directly.</li>
+      </ul>
+      <p>Your completion photos, notes and checklists are how we keep those promises. Fill them out honestly every shift.</p>
+      <div class="read-row"><p>Understood?</p><button class="btn ghost mark" type="button">Mark as read</button></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="mod" id="handbook" data-title="Team handbook">
+      <header><span class="num">3</span><div><div class="kick">Policies</div><h2>Team handbook</h2></div></header>
+      <p class="lead">These are the rules for working at Protocol. If something here isn't clear, ask before your shift, not after.</p>
+
+      <h3>Schedule and attendance</h3>
+      <ul>
+        <li>Clock in through the crew app when you arrive at the site, and clock out when you finish. Never clock in for someone else.</li>
+        <li>If you can't make a shift, call Brenna (don't text) <strong>at least 4 hours before</strong> it starts, or as soon as you know in an emergency. Clients plan around us, and one missed night can cost the account.</li>
+        <li>A no-call, no-show is taken very seriously and can lead to termination on the first occurrence.</li>
+        <li>Shift swaps need Brenna's approval first.</li>
+      </ul>
+
+      <h3>Pay and hours</h3>
+      <ul>
+        <li>You're a W-2 employee. Pay runs through Gusto, and every hour you work is paid.</li>
+        <li>Don't work off the clock, ever. If you have to stay late to finish a site, clock it and tell Brenna.</li>
+        <li>If your hours or pay look wrong, tell Brenna right away so it gets fixed on the next payroll.</li>
+      </ul>
+
+      <h3>Uniform and appearance</h3>
+      <ul>
+        <li>Wear your Protocol shirt and ID badge on every shift, with closed-toe, non-slip shoes.</li>
+        <li>Keep your uniform clean. You represent the company in every building you walk into.</li>
+      </ul>
+
+      <h3>Conduct on client property</h3>
+      <ul>
+        <li>No guests, friends, family or children at any site, ever.</li>
+        <li>Don't eat clients' food, use their supplies for personal reasons, or use their phones, computers or equipment.</li>
+        <li>Don't open desk drawers, cabinets or mail. Clean around papers and personal items without moving them.</li>
+        <li>Clean only what's on the checklist. If a client asks you to do something extra, say "I'll pass that along to Brenna," then text her.</li>
+        <li>Personal phone: earbuds in one ear only, and no calls or videos while you work.</li>
+        <li>Zero tolerance for alcohol, drugs or impairment on the job.</li>
+        <li>Treat client staff with respect. Any complaint about conduct is investigated.</li>
+      </ul>
+
+      <h3>Confidentiality and privacy</h3>
+      <div class="callout"><p>Many of our clients are medical offices and med spas. Patient information is protected by law.</p></div>
+      <ul>
+        <li>Don't read, copy, move or photograph documents, screens, charts or anything with names on it.</li>
+        <li>If you see patient or customer information left out, don't touch it. Note it in the crew app so Brenna can tell the client.</li>
+        <li>Never post client sites, photos, names or anything you see at work on social media.</li>
+        <li>Completion photos show the cleaned area only: no screens, papers or people.</li>
+      </ul>
+
+      <h3>Clients and other companies</h3>
+      <ul>
+        <li>While you work for Protocol, don't offer cleaning services directly to our clients or take side jobs from them. Clients agree not to hire our team directly, and we ask the same of you.</li>
+      </ul>
+
+      <h3>Driving to sites</h3>
+      <ul>
+        <li>If you drive yourself, keep a valid license and your own car insurance. Follow traffic laws, and don't text while driving between sites.</li>
+        <li>Report any accident on the way to or between sites to Brenna the same day.</li>
+      </ul>
+
+      <h3>Employment</h3>
+      <p>Employment with Protocol is at-will, which means either you or Protocol can end it at any time. This handbook isn't a contract, and Protocol may update it. You'll be told about any changes.</p>
+      <div class="read-row"><p>Read and understood?</p><button class="btn ghost mark" type="button">Mark as read</button></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="mod" id="how-we-clean" data-title="How we clean">
+      <header><span class="num">4</span><div><div class="kick">The protocol</div><h2>How we clean</h2></div></header>
+      <p class="lead">Every site has its own checklist and zone order in its site profile. These rules apply everywhere.</p>
+
+      <h3>The four golden rules</h3>
+      <div class="card-grid">
+        <div class="card"><b>Top to bottom</b><p>High surfaces first, so dust falls onto areas you haven't cleaned yet.</p></div>
+        <div class="card"><b>Dry to wet</b><p>Dust and vacuum before you wipe and mop.</p></div>
+        <div class="card"><b>Clean to dirty</b><p>Restrooms come last, right before floors, so nothing spreads from them.</p></div>
+        <div class="card"><b>Floors last</b><p>Work toward the exit so you never walk over a wet floor.</p></div>
+      </div>
+
+      <h3>Color-coded cloths</h3>
+      <p>Each color has one job, so bathroom germs never reach a desk or a break-room counter.</p>
+      <div class="colors">
+        <div class="cloth"><i style="background:#f2c94c"></i><span><b>Yellow</b>Desks and general surfaces</span></div>
+        <div class="cloth"><i style="background:#8ecae6"></i><span><b>Light blue</b>Glass and mirrors</span></div>
+        <div class="cloth"><i style="background:#57a773"></i><span><b>Green</b>Break rooms, kitchens and bar tops</span></div>
+        <div class="cloth"><i style="background:#d64545"></i><span><b>Red</b>Bathrooms only</span></div>
+      </div>
+      <div class="callout"><p><strong>Toilets and urinals are cleaned with paper towels, never cloths.</strong> Throw each paper towel away right after you use it. A red cloth never touches anything outside the restroom.</p></div>
+
+      <h3>Every shift, in order</h3>
+      <ol class="steps">
+        <li><strong>Arrive and secure the building.</strong> Enter, turn off the alarm within the entry delay, clock in, and lock the door behind you.</li>
+        <li><strong>Walk through first.</strong> Look for spills, damage or anything unusual, and check the site notes for client requests.</li>
+        <li><strong>Trash and recycling</strong> throughout. Replace liners.</li>
+        <li><strong>Dust and wipe</strong> lobby, offices and conference rooms (yellow cloth), and high-touch points: handles, switches and push plates.</li>
+        <li><strong>Glass and mirrors</strong> (light blue cloth).</li>
+        <li><strong>Break room or kitchen</strong> (green cloth): counters, tables, sink and appliance fronts.</li>
+        <li><strong>Treatment or exam rooms</strong> (medical sites): disinfect surfaces and let the disinfectant sit for its full contact time.</li>
+        <li><strong>Restrooms</strong> (red cloth, plus paper towels for toilets and urinals): restock, then clean mirrors, sinks, toilets and urinals, and partitions, in that order.</li>
+        <li><strong>Floors:</strong> vacuum carpets, then sweep and mop hard floors, working toward the exit. Put out wet-floor signs.</li>
+        <li><strong>Lock up.</strong> Take trash out, lock up supplies, set lights as instructed, check every door, set the alarm, send completion photos and clock out.</li>
+      </ol>
+
+      <h3>By facility type</h3>
+      <div class="tbl"><table>
+        <tr><th>Facility</th><th>What's different</th></tr>
+        <tr><td><strong>Medical and dental offices</strong></td><td>Use the approved EPA-registered disinfectant on every exam surface, and let it sit for its full contact time before you wipe. Empty regular trash only. Never handle sharps containers, red bags or biohazard waste. Don't touch charts or screens.</td></tr>
+        <tr><td><strong>Med spas</strong></td><td>Treatment rooms are held to medical standards. Many surfaces and devices are delicate, so follow the site profile's list of approved products and items not to touch. Product displays are wiped, never rearranged.</td></tr>
+        <tr><td><strong>Restaurants</strong></td><td>Use food-safe products on anything that touches food or drinks. Bar tops and dining tables get a green cloth. Never use a restroom cloth or tool in the kitchen or dining room. Follow the site's front-of-house and back-of-house order.</td></tr>
+        <tr><td><strong>Offices</strong></td><td>Clean only desks the staff have cleared, and work around papers. Don't move keyboards or monitors except to dust around them.</td></tr>
+      </table></div>
+
+      <h3>Quality: what "done" looks like</h3>
+      <ul>
+        <li>No streaks on glass, no fingerprints on doors, no drips on walls.</li>
+        <li>Every dispenser full, every liner in, and every trash can wiped if it's dirty.</li>
+        <li>Floors done edge to edge, corners included.</li>
+        <li>Every item on the checklist done, or noted in the crew app with the reason it wasn't.</li>
+      </ul>
+      <div class="read-row"><p>Ready to clean by protocol?</p><button class="btn ghost mark" type="button">Mark as read</button></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="mod" id="safety" data-title="Safety">
+      <header><span class="num">5</span><div><div class="kick">Non-negotiable</div><h2>Safety</h2></div></header>
+      <div class="callout stop"><p><strong>Never mix chemicals.</strong> Bleach mixed with ammonia, or with acidic cleaners like some toilet bowl cleaners, makes toxic gas. Use one product at a time, exactly as the label says.</p></div>
+
+      <h3>Chemicals</h3>
+      <ul>
+        <li>Wear gloves for every chemical, and eye protection whenever a label calls for it or there's a chance of splashing.</li>
+        <li>Every spray bottle must be labeled. Never use an unlabeled bottle. Tell Brenna about it instead.</li>
+        <li>Mix concentrates only at the dilution you were trained on. Stronger isn't cleaner, and it can damage surfaces.</li>
+        <li>The safety data sheet (SDS) for every product is in the site binder and the crew app. If a chemical gets on your skin or in your eyes, follow its SDS first-aid steps, then call Brenna.</li>
+      </ul>
+
+      <h3>Sharps, blood and biohazards</h3>
+      <div class="callout stop"><p><strong>Never touch needles, sharps containers, red bags or biohazard waste,</strong> even if a container is overflowing. Leave it, note it in the crew app, and tell Brenna so she can let the client know.</p></div>
+      <ul>
+        <li>If you find blood or other body fluids, put on gloves and don't touch it with bare hands. Follow the spill steps you were trained on, or leave the area alone and call Brenna.</li>
+        <li>A needle stick or any contact with blood is an emergency. Wash the area right away with soap and water, call Brenna immediately and get medical care the same day.</li>
+      </ul>
+
+      <h3>Slips, lifting and equipment</h3>
+      <ul>
+        <li>Put out wet-floor signs before you mop, and leave them until the floor is dry.</li>
+        <li>Lift with your legs and ask for help with anything heavy. Never stand on chairs, desks or boxes. Use a step stool, and don't clean anything higher than 10 feet.</li>
+        <li>Check vacuum cords before every use, and don't use equipment that's damaged.</li>
+      </ul>
+
+      <h3>Working alone at night</h3>
+      <ul>
+        <li>Lock the entry door behind you as soon as you're inside.</li>
+        <li>Don't open the door for anyone you weren't told to expect, even if they say they work there. Call Brenna.</li>
+        <li>If something feels wrong when you arrive (a door forced open, broken glass, someone inside), don't go in. Leave, call 911, then call Brenna.</li>
+      </ul>
+
+      <h3>If you get hurt</h3>
+      <ul>
+        <li>Get help first: call 911 for anything serious.</li>
+        <li>Tell Brenna <strong>the same day</strong>, even if it seems minor. Injuries at work are covered by workers' compensation, and reporting quickly protects you.</li>
+      </ul>
+
+      <h3>Severe weather</h3>
+      <p>During hurricanes, named storms or evacuation orders, Brenna will cancel or reschedule shifts. Never drive into flooded roads to get to a site. Your safety comes first.</p>
+      <div class="read-row"><p>Read and understood?</p><button class="btn ghost mark" type="button">Mark as read</button></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="mod" id="keys-incidents" data-title="Keys and incidents">
+      <header><span class="num">6</span><div><div class="kick">Trust</div><h2>Keys, alarms and incidents</h2></div></header>
+
+      <h3>Keys, fobs and alarm codes</h3>
+      <ul>
+        <li>Every key and fob is logged on the site's Key Custody Log. Sign it out and sign it back in every time.</li>
+        <li>Keys are tagged with a site code only. Never add a label with the client's name or address.</li>
+        <li><strong>Never write down an alarm code,</strong> text it, share it or say it out loud near other people. Codes are kept only in the crew app.</li>
+        <li>Never copy a key, and never lend one to anyone, coworkers included, without Brenna's OK.</li>
+        <li>Keep keys on you or locked up. Never leave them in a car you aren't in.</li>
+      </ul>
+      <div class="callout"><p><strong>Lost a key, or think a code got out?</strong> Call Brenna right away, even in the middle of the night. A key reported in five minutes is a small problem. A key reported the next day can cost the account.</p></div>
+
+      <h3>If something goes wrong</h3>
+      <ol class="steps">
+        <li><strong>Make it safe.</strong> If anyone is hurt or in danger, call 911 first.</li>
+        <li><strong>Don't fix, hide or move it.</strong> Leave damaged items exactly as they are.</li>
+        <li><strong>Take photos</strong> before you clean anything up: a wide shot, then a close-up.</li>
+        <li><strong>Call Brenna</strong> before you leave the site.</li>
+        <li><strong>Fill out an Incident + Damage Report</strong> the same day, sticking to the facts.</li>
+      </ol>
+      <p>File a report for any damage or breakage (even if it's small), an injury, a lost key, an alarm going off, a security problem, damage you found when you arrived, a chemical spill, or a complaint from a client.</p>
+      <div class="callout"><p>Honest mistakes happen, and we can fix them. Hiding a mistake can't be fixed, and it ends employment.</p></div>
+      <div class="read-row"><p>Got it?</p><button class="btn ghost mark" type="button">Mark as read</button></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="mod" id="sign" data-title="Sign and acknowledge">
+      <header><span class="num">7</span><div><div class="kick">Last step</div><h2>Sign and acknowledge</h2></div></header>
+      <p class="lead">Check each box, type your full name as your signature and submit. A copy goes to Brenna for your employee file.</p>
+      <form class="ack" id="ackForm" novalidate>
+        <label><input type="checkbox" name="a1" required> I read and understand the Team Handbook, including attendance, conduct and confidentiality.</label>
+        <label><input type="checkbox" name="a2" required> I will follow the cleaning protocol, color code and each site's checklist.</label>
+        <label><input type="checkbox" name="a3" required> I understand the safety rules, including never mixing chemicals and never handling sharps or biohazard waste.</label>
+        <label><input type="checkbox" name="a4" required> I will protect client keys, fobs and alarm codes and report a lost key or code immediately.</label>
+        <label><input type="checkbox" name="a5" required> I will report every injury, damage and incident the same day, honestly.</label>
+        <label><input type="checkbox" name="a6" required> I will keep client and patient information private and will not post anything about client sites.</label>
+        <label><input type="checkbox" name="a7" required> I understand my employment is at-will and this handbook is not a contract.</label>
+        <div class="field"><label for="ackName">Full legal name</label><input id="ackName" required maxlength="80" autocomplete="name"></div>
+        <div class="field"><label for="ackPhone">Mobile phone</label><input id="ackPhone" type="tel" required maxlength="20" autocomplete="tel"></div>
+        <div class="field"><label for="ackSig">Type your name again as your signature</label><input id="ackSig" class="sig" required maxlength="80"></div>
+        <p style="margin-top:12px;color:var(--grey);font-size:15px">Date: <span id="ackDate"></span></p>
+        <button class="btn" type="submit" id="ackBtn" style="margin-top:8px">Submit acknowledgment</button>
+        <div id="ackMsg" hidden role="status"></div>
+      </form>
+    </section>
+  </main>
+</div>
+<footer>Protocol Facility Services LLC &middot; Tampa Bay, FL &middot; For employees only. Please don't share this page or the team password.</footer>
+
+<script>
+(function(){
+  var SEND_TO='info@protocolcommercialcleaning.com', KEY='pfs-team-read-v1';
+  var $=function(id){return document.getElementById(id)};
+  var name='';
+  try{var m=document.cookie.match(/(?:^|;\s*)pfs_name=([^;]+)/);if(m)name=decodeURIComponent(m[1]).trim();}catch(e){}
+  if(name){var first=name.split(/\s+/)[0];$('welcome').textContent='Welcome to Protocol, '+first+'.';$('hi').textContent='Signed in as '+name;$('ackName').value=name;}
+
+  var read={};try{read=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}}
+
+  var mods=[].slice.call(document.querySelectorAll('section.mod'));
+  var toc=$('toc'),jump=$('jump'),links={};
+  mods.forEach(function(s,i){
+    var a=document.createElement('a');a.href='#'+s.id;
+    a.innerHTML='<span class="num">'+(i+1)+'</span><span></span>';a.lastChild.textContent=s.dataset.title;
+    toc.appendChild(a);links[s.id]=a;
+    var o=document.createElement('option');o.value=s.id;o.textContent=(i+1)+'. '+s.dataset.title;jump.appendChild(o);
+  });
+  jump.addEventListener('change',function(){document.getElementById(jump.value).scrollIntoView();});
+
+  var readable=mods.filter(function(s){return s.querySelector('.mark')});
+  function render(){
+    var n=0;
+    readable.forEach(function(s){
+      var b=s.querySelector('.mark'),d=!!read[s.id];if(d)n++;
+      b.classList.toggle('is-done',d);b.textContent=d?'Read \u2713':'Mark as read';
+      links[s.id].classList.toggle('done',d);
+    });
+    var signed=!!read.signed;links.sign.classList.toggle('done',signed);
+    $('barFill').style.width=Math.round((n+(signed?1:0))/(readable.length+1)*100)+'%';
+    $('barText').textContent=n+' of '+readable.length+' sections read'+(signed?' \u00b7 Acknowledgment signed':'');
+  }
+  readable.forEach(function(s){
+    s.querySelector('.mark').addEventListener('click',function(){read[s.id]=!read[s.id];save();render();
+      if(read[s.id]){var nx=mods[mods.indexOf(s)+1];if(nx)setTimeout(function(){nx.scrollIntoView()},250);}});
+  });
+  render();
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===e.target.id)});jump.value=e.target.id;}})},{rootMargin:'-40% 0px -55% 0px'});
+    mods.forEach(function(s){io.observe(s)});
+  }
+
+  var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  $('ackDate').textContent=today;
+
+  $('ackForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var f=ev.target,msg=$('ackMsg'),btn=$('ackBtn');
+    var boxes=[].slice.call(f.querySelectorAll('input[type=checkbox]'));
+    var nm=$('ackName').value.trim(),ph=$('ackPhone').value.trim(),sg=$('ackSig').value.trim();
+    function bad(t,el){msg.hidden=false;msg.className='bad';msg.textContent=t;if(el)el.focus();}
+    var miss=boxes.filter(function(b){return !b.checked})[0];
+    if(miss)return bad('Please check every box above.',miss);
+    if(!nm)return bad('Please enter your full name.',$('ackName'));
+    if(ph.replace(/\D/g,'').length<10)return bad('Please enter your mobile phone number.',$('ackPhone'));
+    if(sg.toLowerCase().replace(/\s+/g,' ')!==nm.toLowerCase().replace(/\s+/g,' '))return bad('Your signature has to match your full name exactly.',$('ackSig'));
+    btn.disabled=true;btn.textContent='Sending\u2026';msg.hidden=true;
+    var statements=boxes.map(function(b){return '\u2713 '+b.parentNode.textContent.trim()}).join('\n');
+    var sections=readable.map(function(s){return s.dataset.title+': '+(read[s.id]?'read':'not marked')}).join(', ');
+    fetch('https://formsubmit.co/ajax/'+SEND_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'Team portal acknowledgment: '+nm,_template:'table',_captcha:'false',
+        'Employee name':nm,'Mobile phone':ph,'Typed signature':sg,'Date signed':today,
+        'Signed at':new Date().toString(),'Sections marked read':sections,'Statements acknowledged':statements,
+        'Handbook version':'Team portal v1, December 2026'})})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;})})
+    .then(function(){read.signed=today;save();render();msg.hidden=false;msg.className='ok';
+      msg.textContent='Signed and sent to Brenna on '+today+'. Welcome to the team!';btn.textContent='Submitted';})
+    .catch(function(){btn.disabled=false;btn.textContent='Submit acknowledgment';
+      bad('That didn\'t send. Check your connection and try again, or text Brenna at (508) 205-8810.');});
+  });
+})();
+</script>
+</body>
+</html>

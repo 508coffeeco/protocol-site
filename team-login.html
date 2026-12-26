@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team login | Protocol Facility Services</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Playfair+Display:wght@700&family=Raleway:wght@700&display=swap">
+<style>
+:root{--teal:#2e6d76;--dark:#1f5760;--sky:#b2dddf;--mist:#e8f4f5;--ink:#2b2b2b;--grey:#6f6a60}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.55 "DM Sans",-apple-system,"Segoe UI",sans-serif;background:#fff}
+.wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+.side{background:var(--teal);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.side>*{position:relative}
+.dots{position:absolute!important;top:28px;right:28px;width:108px;height:84px;background:radial-gradient(circle,#b2dddf 2px,transparent 2.4px) 0 0/18px 18px;opacity:.55}
+.side img{width:220px;height:auto;display:block}
+.kick{font:700 13px/1.3 Raleway,Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky)}
+h1{font:700 clamp(34px,4.6vw,56px)/1.1 "Playfair Display",Georgia,serif;margin:10px 0 16px;max-width:10em}
+.side p{margin:0;max-width:30em;font-size:18px}
+.main{display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,72px)}
+form{width:100%;max-width:420px}
+h2{font:700 30px/1.15 "Playfair Display",Georgia,serif;margin:0 0 6px}
+.sub{color:var(--grey);margin:0 0 20px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input{width:100%;min-height:52px;padding:12px 16px;border:1.5px solid #8b9a9c;border-radius:10px;font:inherit}
+input:focus{outline:3px solid var(--sky);border-color:var(--teal)}
+button{margin-top:24px;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--teal);color:#fff;font:700 15px/1 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+button:hover{background:var(--dark)}
+.msg{border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.msg.err{background:#fbebeb;color:#8a2323}
+.msg.ok{background:var(--mist);color:var(--dark)}
+.help{margin-top:22px;font-size:15px;color:var(--grey)}
+.help a{color:var(--teal)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.side{gap:24px}.side h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="side">
+    <span class="dots" aria-hidden="true"></span>
+    <a href="/"><img src="/images/protocol-logo-horizontal-white.svg" alt="Protocol Facility Services" width="220" height="73"></a>
+    <div>
+      <div class="kick">Team portal</div>
+      <h1>Welcome to the team.</h1>
+      <p>Your onboarding steps, our cleaning standards, safety rules and everything you need before your first shift, in one place.</p>
+    </div>
+    <p style="font-size:15px;opacity:.85">Clean, by protocol.</p>
+  </section>
+  <main class="main">
+    <form method="post" action="/api/team-login" autocomplete="on">
+      <h2>Team login</h2>
+      <p class="sub">For Protocol employees only.</p>
+      <div id="note"></div>
+      <label for="name">Your full name</label>
+      <input id="name" name="name" autocomplete="name" required maxlength="80">
+      <label for="password">Team password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <p class="help">Don't have the team password? Ask Brenna, or call <a href="tel:5082058810">(508) 205-8810</a>.</p>
+    </form>
+  </main>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),n=document.getElementById('note');
+  function show(t,c){n.innerHTML='<p class="msg '+c+'" role="alert"></p>';n.firstChild.textContent=t;}
+  if(q.get('error'))show('That password didn\'t match. Check with Brenna if it was recently changed.','err');
+  else if(q.get('setup'))show('The team portal isn\'t switched on yet. Check back soon.','err');
+  else if(q.get('out'))show('You\'re signed out.','ok');
+})();
+</script>
+</body>
+</html>
