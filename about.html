@@ -408,6 +408,15 @@ footer .orb{background:rgba(178,221,223,.06);width:340px;height:340px;top:-160px
 .about-hero .wrap{display:grid;gap:54px;grid-template-columns:.95fr 1.05fr;align-items:center;position:relative;z-index:1}
 @media(max-width:920px){.about-hero .wrap{grid-template-columns:1fr}}
 .about-hero h1{color:var(--teal-dk)}
+.about-hero{padding-bottom:0}
+.about-hero .wrap{align-items:end}
+.about-hero .wrap>div:first-child{padding-bottom:110px}
+.media.founder-cutout{background:none;border-radius:0;overflow:visible}
+.media.founder-cutout::after{display:none}
+.media.founder-cutout img{object-fit:contain;object-position:bottom center}
+.media.founder-cutout .corner-tag{top:40px}
+@media(max-width:920px){.about-hero .wrap>div:first-child{padding-bottom:0}}
+
 .about-hero h1 em{color:var(--teal);font-weight:500}
 
 .story{background:var(--white);padding:90px 0}
@@ -486,8 +495,8 @@ body{margin:0!important;padding:0!important}
       <p class="lede">A Tampa Bay commercial cleaning company built around one stubborn idea: a clean facility is part of how a business earns trust, and the people who clean it should care as much as the people who own it.</p>
     </div>
     <div class="reveal d1">
-      <div class="media tall" data-label="Brenna, founder of Protocol Facility Services">
-    <img src="/images/founder-protocol.jpg" alt="Brenna, founder of Protocol Facility Services" loading="lazy" onerror="this.closest('.media').classList.add('fallback')">
+      <div class="media tall founder-cutout" data-label="Brenna, founder of Protocol Facility Services">
+    <img src="/images/founder-headshot.webp" alt="Brenna, founder of Protocol Facility Services" loading="lazy" onerror="this.closest('.media').classList.add('fallback')">
     <span class="corner-tag">Founder &amp; Owner</span>
   </div>
     </div>
