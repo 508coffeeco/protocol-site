@@ -90,6 +90,25 @@
 .ov-launcher .tcs-left{opacity:.85;font-weight:600;margin-left:6px;padding-left:8px;border-left:1px solid rgba(255,255,255,.35)}
 .tcs-expired .tcs-timer,.tcs-expired .tcs-left{display:none!important}
 </style>
+<style id="tcs-carousel-css">
+.tcs-carousel{touch-action:pan-y}
+.tcs-carousel .tcs-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease}
+.tcs-carousel .tcs-slide.on{opacity:1}
+.tcs-carousel .tcs-slide img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tcs-carousel figcaption{position:absolute;left:14px;bottom:16px;z-index:3;background:rgba(255,255,255,.92);color:var(--teal);font-family:var(--sub);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.tcs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--teal);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(20,40,45,.18);opacity:0;transition:opacity .2s ease,transform .2s ease}
+.tcs-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tcs-arrow.prev{left:14px}.tcs-arrow.next{right:14px}
+.tcs-carousel:hover .tcs-arrow,.tcs-carousel:focus-within .tcs-arrow{opacity:1}
+.tcs-arrow:hover{transform:translateY(-50%) scale(1.06)}
+.tcs-dots{position:absolute;right:16px;bottom:20px;z-index:3;display:flex;gap:7px}
+.tcs-dot{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s ease,background .25s ease}
+.tcs-dot.on{width:24px;background:#fff}
+.tcs-carousel:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.media.hero.tcs-carousel figcaption{top:58px;bottom:auto}
+@media (hover:none){.tcs-arrow{opacity:1;width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){.tcs-carousel .tcs-slide{transition:none}}
+</style>
 </head>
 <body>
 
@@ -545,9 +564,14 @@ footer .orb{background:rgba(178,221,223,.06);width:340px;height:340px;top:-160px
         </div>
       </div>
       <div class="reveal d1" style="position:relative">
-        <div class="media hero" data-label="Clean restaurant dining room ready for service">
-    <img src="/images/commercial-restaurant.jpg" alt="Clean restaurant dining room ready for service" loading="lazy" onerror="this.closest('.media').classList.add('fallback')">
-    <span class="corner-tag">Where Clean Meets Consistency</span>
+        <div class="media hero tcs-carousel" data-label="Commercial spaces we clean" role="region" aria-roledescription="carousel" aria-label="Photos of commercial spaces we clean" tabindex="0">
+      <figure class="tcs-slide on" aria-roledescription="slide" aria-label="1 of 3: Restaurant"><img src="/images/commercial-restaurant.jpg" alt="Clean restaurant dining room ready for service" fetchpriority="high" decoding="async"><figcaption>Restaurant</figcaption></figure>
+      <figure class="tcs-slide" aria-roledescription="slide" aria-label="2 of 3: Office"><img src="https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1600&q=80" alt="Clean modern office with glass-walled rooms" loading="lazy" decoding="async"><figcaption>Office</figcaption></figure>
+      <figure class="tcs-slide" aria-roledescription="slide" aria-label="3 of 3: Restroom"><img src="/images/commercial-restroom.jpg" alt="Commercial restroom with polished tile floors, stalls, and sinks after cleaning" loading="lazy" decoding="async"><figcaption>Restroom</figcaption></figure>
+      <span class="corner-tag">Where Clean Meets Consistency</span>
+      <button type="button" class="tcs-arrow prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <button type="button" class="tcs-arrow next" aria-label="Next photo"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+      <div class="tcs-dots"><button type="button" class="tcs-dot on" aria-label="Show Restaurant photo" aria-current="true"></button><button type="button" class="tcs-dot" aria-label="Show Office photo"></button><button type="button" class="tcs-dot" aria-label="Show Restroom photo"></button></div>
   </div>
         <div class="floater">
           <svg class="icn" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
@@ -855,6 +879,27 @@ document.querySelectorAll('.acc-btn').forEach(btn=>{
   f.addEventListener('submit',function(e){e.preventDefault();
     if(window.tcsSend){tcsSend(f,'Free trial clean request (commercial) - '+location.pathname,function(){});}
     ov.classList.add('success');});
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.tcs-carousel').forEach(function(c){
+    var s=c.querySelectorAll('.tcs-slide'),d=c.querySelectorAll('.tcs-dot'),i=0,t=null;
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){s[i].classList.remove('on');d[i].classList.remove('on');d[i].removeAttribute('aria-current');
+      i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');d[i].setAttribute('aria-current','true');}
+    function play(){if(still)return;stop();t=setInterval(function(){go(i+1);},5000);}
+    function stop(){if(t){clearInterval(t);t=null;}}
+    c.querySelector('.prev').addEventListener('click',function(){go(i-1);play();});
+    c.querySelector('.next').addEventListener('click',function(){go(i+1);play();});
+    d.forEach(function(b,n){b.addEventListener('click',function(){go(n);play();});});
+    c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
+    c.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(i-1);play();}if(e.key==='ArrowRight'){go(i+1);play();}});
+    var x=null;c.addEventListener('touchstart',function(e){x=e.touches[0].clientX;stop();},{passive:true});
+    c.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x=null;play();});
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():play();});
+    play();
+  });
 })();
 </script>
 </body>
