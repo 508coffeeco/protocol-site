@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/admin",
+      "destination": "/team-admin",
+      "permanent": false
+    },
+    {
       "source": "/services",
       "destination": "/commercial",
       "permanent": true
