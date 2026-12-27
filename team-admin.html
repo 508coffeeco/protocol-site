@@ -77,9 +77,9 @@ th{font:700 12px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:
       </form>
       <div id="addMsg" class="msg" hidden></div>
       <div class="cred" id="cred" hidden>
-        <div class="kick">Send this to them (it's only shown once)</div>
+        <div class="kick">Send this to them</div><p class="muted" style="margin:4px 0 0">This stays here for 30 minutes. If it's gone, click Reset password next to their name to get a new one.</p>
         <pre id="credText"></pre>
-        <div class="acts"><button class="btn small" id="copyCred" type="button">Copy message</button><a class="btn ghost small" id="gmailCred" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open in Gmail</a><a class="btn ghost small" id="smsCred" style="display:inline-flex;align-items:center;text-decoration:none">Open in Messages</a></div>
+        <div class="acts"><button class="btn small" id="copyCred" type="button">Copy message</button><a class="btn ghost small" id="gmailCred" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open in Gmail</a><a class="btn ghost small" id="smsCred" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open in Messages</a></div>
       </div>
     </div>
 
@@ -111,7 +111,7 @@ th{font:700 12px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:
   function load(){
     api({action:'list'}).then(function(j){
       if(!j.ok){ if(j.error==='signin')return showLogin(); return showLogin(j.error); }
-      $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;people=j.employees;draw();
+      var first=$('app').hidden;$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;people=j.employees;draw();if(first&&$('cred').hidden)restoreCred();
     });
   }
   function draw(){
@@ -133,7 +133,10 @@ th{font:700 12px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:
     $('gmailCred').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email)+'&su='+encodeURIComponent('Your Protocol team portal login')+'&body='+encodeURIComponent(text);
     $('smsCred').href='sms:'+(phone||'').replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(text);
     $('cred').scrollIntoView({behavior:'smooth',block:'center'});
+    try{sessionStorage.setItem('pfs-last-cred',JSON.stringify({name:name,email:email,temp:temp,phone:phone||'',at:Date.now()}))}catch(e){}
   }
+  function restoreCred(){try{var c=JSON.parse(sessionStorage.getItem('pfs-last-cred')||'null');
+    if(c&&Date.now()-c.at<30*60*1000)showCred(c.name,c.email,c.temp,c.phone);else sessionStorage.removeItem('pfs-last-cred');}catch(e){}}
 
   $('loginForm').addEventListener('submit',function(e){e.preventDefault();$('loginMsg').hidden=true;
     api({action:'login',password:$('apw').value}).then(function(j){if(j.ok){$('apw').value='';load();}else showLogin(j.error);});});
