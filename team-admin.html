@@ -79,7 +79,7 @@ th{font:700 12px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:
       <div class="cred" id="cred" hidden>
         <div class="kick">Send this to them (it's only shown once)</div>
         <pre id="credText"></pre>
-        <div class="acts"><button class="btn small" id="copyCred" type="button">Copy message</button><a class="btn ghost small" id="smsCred" style="display:inline-flex;align-items:center;text-decoration:none">Open in Messages</a></div>
+        <div class="acts"><button class="btn small" id="copyCred" type="button">Copy message</button><a class="btn ghost small" id="gmailCred" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open in Gmail</a><a class="btn ghost small" id="smsCred" style="display:inline-flex;align-items:center;text-decoration:none">Open in Messages</a></div>
       </div>
     </div>
 
@@ -130,6 +130,7 @@ th{font:700 12px/1.3 Raleway,Arial,sans-serif;letter-spacing:1px;text-transform:
     var first=name.split(/\s+/)[0];
     var text='Hi '+first+'! Here is your login for the Protocol team portal:\n\nwww.protocolcommercialcleaning.com/team-login\nEmail: '+email+'\nTemporary password: '+temp+'\n\nYou\'ll pick your own password when you sign in. Go through every section and sign the acknowledgment at the end before your first solo shift. - Brenna';
     $('credText').textContent=text;$('cred').hidden=false;
+    $('gmailCred').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email)+'&su='+encodeURIComponent('Your Protocol team portal login')+'&body='+encodeURIComponent(text);
     $('smsCred').href='sms:'+(phone||'').replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(text);
     $('cred').scrollIntoView({behavior:'smooth',block:'center'});
   }
