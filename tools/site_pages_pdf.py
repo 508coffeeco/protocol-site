@@ -25,9 +25,10 @@ NOTES = {
     '/team-login': 'Employee sign-in page. Linked as "Team Login" in the footer.',
     '/skills-quiz': 'Cleaning knowledge quiz for job applicants (80% to pass). Results are emailed to Brenna.',
     '/commercial-funnel': 'Ad landing page for the free walkthrough offer.',
+    '/free-trial': 'QR code landing page: free walkthrough + free trial clean, how it works, sample checklist, booking form.',
     '/404': 'Shown when someone visits a page that doesn\'t exist.',
 }
-MAIN = ['/', '/about', '/commercial', '/contact', '/service-areas', '/janitorial-services-tampa', '/blog']
+MAIN = ['/', '/about', '/commercial', '/contact', '/free-trial', '/service-areas', '/janitorial-services-tampa', '/blog']
 INDUSTRY = ['/med-spa-cleaning', '/medical-dental-office-cleaning', '/restaurant-cleaning']
 POLICY = ['/booking-policy', '/service-agreement', '/privacy-policy', '/terms-conditions']
 

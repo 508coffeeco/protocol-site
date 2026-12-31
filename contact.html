@@ -501,13 +501,14 @@ body{margin:0!important;padding:0!important}
           </select></div>
           <div class="fld"><label for="cf">Frequency</label><select id="cf">
             <option>Not sure yet</option>
-            <option>One-time</option>
+            <option>Nightly (5+ nights a week)</option>
+            <option>3x a week</option>
+            <option>2x a week</option>
             <option>Weekly</option>
-            <option>Bi-weekly</option>
-            <option>Monthly</option>
+            <option>One-time (post-construction)</option>
                       </select></div>
         </div>
-        <div class="fld"><label for="cm">Tell us about your space</label><textarea id="cm" rows="4" placeholder="Square footage, beds/baths, special requests, anything we should know."></textarea></div>
+        <div class="fld"><label for="cm">Tell us about your space</label><textarea id="cm" rows="4" placeholder="Type of business, approximate square footage, number of restrooms, which nights or hours work, anything we should know."></textarea></div>
 
         <div class="form-row" style="margin-bottom:10px">
           <button type="button" class="btn primary" style="font-size:16px" onclick="var f=tcsBox(this);var t=f.querySelector('input[type=tel]');if(t&&!t.value){alert('Please add your phone number so we can call you back.');return;}if(!tcsValid(f))return;tcsSend(f,'Quote Request (contact)')">Send Quote Request</button>
