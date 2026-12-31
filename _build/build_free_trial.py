@@ -16,7 +16,7 @@ head = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1
 
 FAQS = [
     ("Is the trial clean really free?",
-     "Yes. Businesses looking for recurring service get one full trial clean of the scope we write up at the walkthrough, at no charge. One trial clean per business."),
+     "Yes. Businesses looking for recurring service get one full trial clean of the areas we agree on at the walkthrough, at no charge. One trial clean per business."),
     ("Do I have to sign anything first?",
      "No. The walkthrough and the trial clean come with no contract. If you like the work, recurring service is month-to-month with 30 days' written notice to cancel."),
     ("How fast can this happen?",
@@ -26,7 +26,7 @@ FAQS = [
     ("What kinds of businesses is this for?",
      "Offices, medical and dental practices, med spas, restaurants, retail, gyms, and property common areas across Tampa Bay and Pasco County. We clean commercial spaces only."),
     ("Who actually does the walkthrough?",
-     "Brenna, the owner. She walks your space, writes the protocol and checks the trial clean herself."),
+     "Brenna, the owner. She walks your space, checks the trial clean herself, and writes your protocol after it."),
 ]
 
 CSS = """<style>
@@ -130,23 +130,22 @@ STEPS = [
      ["Brenna walks every room with you and notes each surface that matters to your business",
       "We confirm your hours, access, alarm steps and the nights that work",
       "You tell us what your last cleaner kept missing"]),
-    ("2", "Your written protocol", "A checklist built for your space and a flat per-visit price.", True,
-     "Protocol", "What you get in writing",
-     ["A room-by-room checklist: what gets cleaned every visit, weekly and monthly",
-      "A flat per-visit price, so there are no surprise invoices",
-      "A schedule around your hours, not ours"]),
-    ("3", "Free trial clean", "We clean once, exactly to that protocol, at no charge.", True,
+    ("2", "Free trial clean", "We clean once, at no charge, so you see the work first.", True,
      "Trial clean", "How the trial clean works",
-     ["One full visit of the scope we wrote, done the way every visit will be done",
+     ["One full visit covering the areas we agreed on at the walkthrough",
       "A signed checklist for the visit, so you can see what was done",
       "Brenna checks the work, then you walk it the next morning"]),
+    ("3", "Your written protocol", "A custom checklist and flat price, built around your business.", True,
+     "Protocol", "Built after the trial, just for you",
+     ["Written after the trial clean, around what your business actually needs",
+      "A room-by-room checklist: what gets cleaned every visit, weekly and monthly",
+      "A flat per-visit price and a schedule around your hours"]),
     ("4", "You decide", "Like it? Start recurring service. If not, you owe nothing.", False,
      "Decision", "No pressure either way",
      ["Recurring service is month-to-month, with 30 days' written notice to cancel",
       "Re-clean guarantee: if we miss something, we come back and fix it at no charge",
       "If it isn't a fit, you walk away and owe nothing"]),
 ]
-
 def steps_html():
     out = []
     for i, (n, h, p, free, *_r) in enumerate(STEPS):
@@ -199,7 +198,6 @@ MAIN = f"""
       <p class="lede">Book a free walkthrough. If you're looking for recurring cleaning, your first clean is on us. You judge the work in your own space before you commit to anything.</p>
       <div class="ft-chips">{chip("Free walkthrough")}{chip("Free trial clean")}{chip("No contract to try")}{chip("Owner-led")}</div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
-        <a class="btn light" href="#book">Book my free walkthrough</a>
         <a class="btn outline-light" href="{TEL}">{PHONE_ICON} Call or text {PHONE}</a>
       </div>
     </div>
@@ -224,8 +222,8 @@ MAIN = f"""
     <div>
       <span class="eyebrow">The proof</span>
       <h2>You don't have to take our word for it.</h2>
-      <p class="lede">Every visit runs off a written checklist that the crew signs. The trial clean is no different, so you see exactly what was done, room by room, before you spend a dollar.</p>
-      <p style="color:var(--grey);font-size:15px;margin-top:14px">Tap a room to see a sample of the checklist your trial is signed against. Yours is written for your space at the walkthrough.</p>
+      <p class="lede">Every visit runs off a checklist that the crew signs, starting with the trial clean. You see exactly what was done, room by room, before you spend a dollar.</p>
+      <p style="color:var(--grey);font-size:15px;margin-top:14px">Tap a room to see a sample. After the trial, Brenna turns what she learned into your full written protocol.</p>
     </div>
     <div class="ft-report">
       <div class="ft-report-top"><div><b>Trial clean checklist</b><small>Your business · Night of your trial</small></div><span class="ft-sample">SAMPLE</span></div>
@@ -244,7 +242,7 @@ MAIN = f"""
       <div class="ft-col"><h4>The usual way</h4><ul>
         <li>Sign an agreement off a quick quote</li><li>Hope the first month goes well</li><li>Find out what they skip after you've paid</li><li>Manage the cleaner yourself</li></ul></div>
       <div class="ft-col us"><h4>The Protocol way</h4><ul>
-        <li>A written checklist for your space first</li><li>One full clean free, so you see the work</li><li>Month-to-month after that, no long contract</li><li>One owner to call or text, who checks the work herself</li></ul></div>
+        <li>One full clean free, so you see the work first</li><li>A custom written protocol built after the trial</li><li>Month-to-month after that, no long contract</li><li>One owner to call or text, who checks the work herself</li></ul></div>
     </div>
   </div>
 </section>
@@ -254,7 +252,7 @@ MAIN = f"""
     <img src="/images/founder-headshot.jpg" alt="Brenna Kerrigan, founder of Protocol Facility Services" loading="lazy">
     <div>
       <span class="eyebrow">Who you'll meet</span>
-      <blockquote>“I'd rather show you than sell you. Let me walk your space, write it down, and clean it once. Then you decide.”</blockquote>
+      <blockquote>“I'd rather show you than sell you. Let me walk your space and clean it once. Then I'll write a protocol built for your business, and you decide.”</blockquote>
       <div class="who">Brenna Kerrigan · Founder &amp; Owner</div>
     </div>
   </div>
